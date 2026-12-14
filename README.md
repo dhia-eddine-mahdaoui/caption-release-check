@@ -55,31 +55,3 @@ To use MCP over stdio set the working directory to workbench, use the virtual en
 ## Deployment boundaries
 
 Run this as a private local service. Expose only the loopback endpoint and use a trusted SSH tunnel for remote access. Do not put shared credentials on a public listener. Keep real identity data, financial records, keys, uploaded media, runtime databases and model weights out of version control. The worker stores original inputs and review notes. Use fictional records for demonstrations. The MCP process reads the same workspace as the API and must be run under a trusted OS account.
-
-## Verification record
-
-```json
-{
-  "source": "John F. Kennedy inaugural address (1961), 11-second jfk.flac test excerpt",
-  "sha256": "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715",
-  "model": "faster-whisper tiny.en CPU int8",
-  "elapsed_seconds": 1.44,
-  "duration": 11.0,
-  "segments": 4,
-  "notes": "A controlled 500 ms delay applied to the ASR output. Timing comparison is not a transcription quality estimate.",
-  "shifted": {
-    "Cues": 4,
-    "Timing coverage": "92.2%",
-    "Review": 1,
-    "Duration": "00:00:11.000"
-  },
-  "aligned": {
-    "Cues": 4,
-    "Timing coverage": "100.0%",
-    "Review": 0,
-    "Duration": "00:00:10.500"
-  }
-}
-```
-
-Independent work sample by Dhia Eddine Mahdaoui. No access to an employer’s internal systems.
