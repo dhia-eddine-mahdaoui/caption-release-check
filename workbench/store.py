@@ -192,7 +192,13 @@ def work():
     try:
         out = ROOT / k / token
         out.mkdir()
-        result = process(source, out)
+        if "recut" in source:
+            from recut import run
+
+            result = run(source["recut"], out)
+            result["mode"] = "recut"
+        else:
+            result = process(source, out)
         ids = [str(x["id"]) for x in result["rows"]]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate row identifiers")
@@ -224,6 +230,12 @@ def decide(k, who, revision, action, item="", note=""):
         else:
             rows = {str(x["id"]): x for x in json.loads(r["result"])["rows"]}
             state = "review"
+            if (
+                json.loads(r["result"]).get("mode") == "recut"
+                and action == "accept"
+                and ("-->" in note or "\r" in note or "\n\n" in note)
+            ):
+                raise ValueError("Enter a single caption without cue separators")
             if action == "approve":
                 reviewed = {
                     x[0]

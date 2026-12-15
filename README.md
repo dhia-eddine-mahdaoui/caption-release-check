@@ -8,6 +8,10 @@ Media staff can submit a recording for local transcription, compare the transcri
 
 [Mobile view](workbench/docs/mobile.png) · [Integration results](workbench/docs/verification.json) · [Example input](workbench/sample.json) · [Workflow tests](workbench/test_flow.py)
 
+## Reuse translations after a video edit
+
+In a new run choose **Compare cuts**. Load [a comparison](workbench/recut.json) containing the two source tracks and the previous translations, optionally with the edited video. Unique unchanged lines transfer to the revised timing. Changed or ambiguous lines require a final translation in the acceptance note. Hold notes stay internal. An approved run offers a ZIP of WebVTT files and a hash manifest. To submit a comparison directly use POST /api/recut or the read-only check_recut MCP tool. Uploaded media must correspond to the supplied cut. The hash identifies the file but does not validate spoken content.
+
 ## Start locally
 
 Use Python 3.12 on Linux. The API and worker share a local SQLite database. Use a fresh, private workspace for each installation.

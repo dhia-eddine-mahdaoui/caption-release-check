@@ -1,4 +1,6 @@
-import * as product from "./product.js";
+import * as standard from "./product.js";
+import * as extra from "./recut.js";
+let product = standard;
 const $ = (q) => document.querySelector(q);
 let app,
   current,
@@ -153,6 +155,7 @@ async function refresh() {
   }
 }
 function edit(data) {
+  product = data?.recut ? extra : standard;
   drawer.close();
   token++;
   $("#alert").hidden = true;
@@ -166,6 +169,12 @@ function edit(data) {
   $("#raw").value = JSON.stringify(input, null, 2);
   const change = () => ($("#raw").value = JSON.stringify(input, null, 2));
   product.fields(fields, input, change, tools);
+  if (product === standard) button(fields, extra.title, () => edit({recut:app.recut}));
+  else {
+    $("#raw").closest("details").open = true;
+    button(fields, "Back to "+standard.title, () => edit());
+  }
+  $("#sample").onclick = () => save(product === extra ? {recut:app.recut} : app.sample);
   $("#cancel").hidden = !current;
 }
 async function save(data, media) {
@@ -207,6 +216,7 @@ async function open(id, keep = false) {
   const job = await request("/" + id);
   if (turn !== token) return;
   current = job;
+  product = job.source?.recut ? extra : standard;
   history.replaceState(null, "", "#" + id);
   $("#new").hidden = true;
   $("#run").hidden = false;
@@ -415,7 +425,7 @@ function inspect(r) {
         : "Record decision",
     );
     let n = el(decisionPanel, "textarea");
-    n.placeholder = "Reason for your decision";
+    n.placeholder = product === extra ? "Accept with final subtitle text, or give a reason to hold" : "Reason for your decision";
     n.rows = 2;
     n.value = current.reviews[r.id]?.note || "";
     let buttons = el(decisionPanel, "div", "", "actions");

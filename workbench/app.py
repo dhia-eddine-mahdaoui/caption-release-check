@@ -126,7 +126,13 @@ def home():
 
 @api.get("/api/jobs")
 def jobs(role=Depends(user)):
-    return {"jobs": store.listing(), "role": role, "name": NAME, "sample": SAMPLE}
+    return {
+        "jobs": store.listing(),
+        "role": role,
+        "name": NAME,
+        "sample": SAMPLE,
+        "recut": json.loads((BASE / "recut.json").read_text()),
+    }
 
 
 @api.post("/api/jobs", status_code=202)
@@ -247,6 +253,26 @@ def export(key: str):
     )
 
 
+import recut
+
+
+@api.post("/api/recut", status_code=202)
+def submit_analysis(data: dict, role=Depends(reviewer)):
+    return {"id": store.submit({"recut": data}, role)}
+
+
+@api.get("/api/recut/{key}/release")
+def download(key: str):
+    saved = store.read(key)
+    if not saved["result"] or saved["result"].get("mode") != "recut":
+        raise HTTPException(409)
+    return Response(
+        recut.release(saved),
+        media_type="application/zip",
+        headers={"Content-Disposition": "attachment; filename=tracks.zip"},
+    )
+
+
 api.mount("/static", StaticFiles(directory=BASE / "web"))
 
 
@@ -291,6 +317,13 @@ def mcp():
         return comparison(current, previous)
 
     server.tool()(inspect_data)
+
+    @server.tool()
+    def recut_example() -> dict:
+        """Get the analysis input for this workspace."""
+        return json.loads((BASE / "recut.json").read_text())
+
+    server.tool(name="check_recut")(recut.analyse)
     server.run()
 
 

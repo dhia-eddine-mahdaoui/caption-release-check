@@ -20,6 +20,13 @@ def test_mcp(tmp_path, monkeypatch):
             async with ClientSession(*pipes) as client:
                 await client.initialize()
                 assert len((await client.list_tools()).tools) >= 4
+                import json
+                from pathlib import Path
+
+                outcome = await client.call_tool(
+                    "check_recut", {"batch": json.loads(Path("recut.json").read_text())}
+                )
+                assert not outcome.isError, outcome.content
                 for name, params in [
                     ("findings", {"run_id": k}),
                     ("history", {}),

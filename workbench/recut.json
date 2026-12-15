@@ -1,0 +1,8 @@
+{
+  "original": "WEBVTT\n\n00:00:08.000 --> 00:00:11.000\nCheck the drawing.\n\n00:00:12.000 --> 00:00:15.000\nMeasure the panel.\n\n00:00:16.000 --> 00:00:19.000\nMark the centre.",
+  "recut": "WEBVTT\n\n00:00:00.000 --> 00:00:03.000\nCheck the drawing.\n\n00:00:04.000 --> 00:00:07.000\nMeasure both panels.\n\n00:00:08.000 --> 00:00:11.000\nMark the centre.",
+  "languages": {
+    "fr": "WEBVTT\n\n00:00:08.000 --> 00:00:11.000\nConsultez le dessin.\n\n00:00:12.000 --> 00:00:15.000\nMesurez le panneau.\n\n00:00:16.000 --> 00:00:19.000\nMarquez le centre.",
+    "es": "WEBVTT\n\n00:00:08.000 --> 00:00:11.000\nConsulta el dibujo.\n\n00:00:12.000 --> 00:00:15.000\nMide el panel.\n\n00:00:16.000 --> 00:00:19.000\nMarca el centro."
+  }
+}
